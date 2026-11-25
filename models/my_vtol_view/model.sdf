@@ -1,0 +1,785 @@
+<sdf version='1.11'>
+  <model name='my_vtol'>
+    <link name='Main_Body'>
+      <inertial>
+        <pose>-0.000106116849239286 -0.16231822824425901 -0.0052258000802153596 0 0 0</pose>
+        <mass>4.6473855311954901</mass>
+        <inertia>
+          <ixx>0.015354010363731</ixx>
+          <ixy>-2.5449785094025601e-07</ixy>
+          <ixz>1.5300977857490401e-07</ixz>
+          <iyy>0.018574849911154798</iyy>
+          <iyz>-5.5274173864066197e-05</iyz>
+          <izz>0.026183726180600098</izz>
+        </inertia>
+      </inertial>
+      <collision name="Main_Body_collision">
+        <pose>0 -0.1675 0.0245 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.582 0.699 0.201</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='Main_Body_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Main_Body.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='servo_0' type='revolute'>
+      <pose relative_to='Main_Body'>0.78940999999999995 -0.112 -0.014250000000000001 1.5708 0 0</pose>
+      <parent>Main_Body</parent>
+      <child>Alieron_L</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.45000000000000001</lower>
+          <upper>0.45000000000000001</upper>
+          <effort>2</effort>
+          <velocity>8</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.050000000000000003</damping>
+          <friction>0.01</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Alieron_L'>
+      <pose relative_to='servo_0'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.22961999999999999 -0.00054845999999999996 -0.0079512000000000003 0 0 0</pose>
+        <mass>0.055156999999999998</mass>
+        <inertia>
+          <ixx>3.2820999999999999e-06</ixx>
+          <ixy>1.6820999999999999e-08</ixy>
+          <ixz>2.9934999999999999e-07</ixz>
+          <iyy>0.00020751999999999999</iyy>
+          <iyz>-2.0858999999999999e-07</iyz>
+          <izz>0.00020455000000000001</izz>
+        </inertia>
+      </inertial>
+      <visual name='Alieron_L_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Alieron_L.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='servo_1' type='revolute'>
+      <pose relative_to='Main_Body'>-0.78940924684765701 -0.112001381962715 -0.0142497262379919 1.5708 0 0</pose>
+      <parent>Main_Body</parent>
+      <child>Alieron_R</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.45000000000000001</lower>
+          <upper>0.45000000000000001</upper>
+          <effort>2</effort>
+          <velocity>8</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.050000000000000003</damping>
+          <friction>0.01</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Alieron_R'>
+      <pose relative_to='servo_1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.22961999999999999 -0.00054845999999999996 -0.0079512000000000003 0 0 0</pose>
+        <mass>0.055156999999999998</mass>
+        <inertia>
+          <ixx>3.2820999999999999e-06</ixx>
+          <ixy>-1.6820999999999999e-08</ixy>
+          <ixz>-2.9934999999999999e-07</ixz>
+          <iyy>0.00020751999999999999</iyy>
+          <iyz>-2.0858999999999999e-07</iyz>
+          <izz>0.00020455000000000001</izz>
+        </inertia>
+      </inertial>
+      <visual name='Alieron_R_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Alieron_R.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='tilt_L_joint' type='revolute'>
+      <pose relative_to='Main_Body'>1.288 -0.18507999999999999 -0.012163999999999999 1.6242000000000003 0 0</pose>
+      <parent>Main_Body</parent>
+      <child>VTOLMount_L</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.5708</upper>
+          <effort>10</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='VTOLMount_L'>
+      <pose relative_to='tilt_L_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.047315999999999997 0.01179 0.0012294000000000001 0 0 0</pose>
+        <mass>0.15403</mass>
+        <inertia>
+          <ixx>0.00010666999999999999</ixx>
+          <ixy>2.0528999999999999e-06</ixy>
+          <ixz>-1.3621000000000001e-06</ixz>
+          <iyy>0.00017574999999999999</iyy>
+          <iyz>1.8608999999999999e-07</iyz>
+          <izz>0.0001262</izz>
+        </inertia>
+      </inertial>
+      <visual name='VTOLMount_L_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/VTOLMount_L.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Swatch_L_joint' type='revolute'>
+      <pose relative_to='VTOLMount_L'>0.049048000000000001 0.068162 0 1.570800000000389 1.5706000000011378 1.5708000000002484</pose>
+      <parent>VTOLMount_L</parent>
+      <child>SwatchPlate_L</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.13900000000000001</lower>
+          <upper>0.13900000000000001</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='SwatchPlate_L'>
+      <pose relative_to='Swatch_L_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00036035 0.0056061000000000001 -0.0020292000000000001 0 0 0</pose>
+        <mass>0.013717999999999999</mass>
+        <inertia>
+          <ixx>2.4889e-06</ixx>
+          <ixy>9.3142999999999996e-09</ixy>
+          <ixz>-5.9425999999999999e-08</ixz>
+          <iyy>3.9454000000000004e-06</iyy>
+          <iyz>-1.3434999999999999e-08</iyz>
+          <izz>1.8645999999999999e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name='SwatchPlate_L_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/SwatchPlate_L.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='rotor_L_joint' type='revolute'>
+      <pose relative_to='VTOLMount_L'>0.049048000000000001 0.12 0 -3.1415853071795872 -1.5698000000000907 -3.1415853071795872</pose>
+      <parent>VTOLMount_L</parent>
+      <child>Rotor_L</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.002</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Rotor_L'>
+      <pose relative_to='rotor_L_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>2.7755999999999999e-17 0.0064999999999999997 4.4408999999999998e-16 0 0 0</pose>
+        <mass>0.016601999999999999</mass>
+        <inertia>
+          <ixx>1.5356e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>4.9307000000000001e-06</iyy>
+          <iyz>0</iyz>
+          <izz>3.8672e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name='Rotor_L_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Rotor_L.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Connection1_joint' type='revolute'>
+      <pose relative_to='Rotor_L'>0.066871 0.013185000000000001 -0.014 4.4634e-05 -2.5849394142282115e-26 3.1415853071795872</pose>
+      <parent>Rotor_L</parent>
+      <child>Connection1</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Connection1'>
+      <pose relative_to='Connection1_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.032155999999999997 0.0071704000000000004 0.012926 0 0 0</pose>
+        <mass>0.0037504999999999999</mass>
+        <inertia>
+          <ixx>3.1132000000000001e-07</ixx>
+          <ixy>7.2278000000000002e-09</ixy>
+          <ixz>-3.6121e-09</ixz>
+          <iyy>3.6763999999999998e-07</iyy>
+          <iyz>3.8044e-08</iyz>
+          <izz>2.2296000000000001e-07</izz>
+        </inertia>
+      </inertial>
+      <visual name='Connection1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Connection1.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Connection2_joint' type='revolute'>
+      <pose relative_to='Rotor_L'>-0.066871 0.013204 0.013991 3.1402999999999999 0 0</pose>
+      <parent>Rotor_L</parent>
+      <child>Connection2</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Connection2'>
+      <pose relative_to='Connection2_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.032155999999999997 0.0071704000000000004 0.012926 0 0 0</pose>
+        <mass>0.0037504999999999999</mass>
+        <inertia>
+          <ixx>3.1131e-07</ixx>
+          <ixy>7.2276000000000001e-09</ixy>
+          <ixz>-3.6116999999999998e-09</ixz>
+          <iyy>3.6763999999999998e-07</iyy>
+          <iyz>3.8044e-08</iyz>
+          <izz>2.2296000000000001e-07</izz>
+        </inertia>
+      </inertial>
+      <visual name='Connection2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Connection2.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Transition_L_joint' type='revolute'>
+      <pose relative_to='Rotor_L'>0 -0.051838000000000002 0 3.1415926535897931 -1.5707926536359933 3.1415926535897931</pose>
+      <parent>Rotor_L</parent>
+      <child>Transition_L</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Transition_L'>
+      <pose relative_to='Transition_L_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>3.5299000000000002e-05 0.016004999999999998 7.7715999999999999e-16 0 0 0</pose>
+        <mass>0.012749999999999999</mass>
+        <inertia>
+          <ixx>5.5080999999999998e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>-2.0480000000000001e-06</ixz>
+          <iyy>7.6241999999999998e-06</iyy>
+          <iyz>0</iyz>
+          <izz>2.4078999999999998e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name='Transition_L_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Transition_L.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Link1_joint' type='revolute'>
+      <pose relative_to='Transition_L'>-0.0099994999999999997 0.036334999999999999 -0.037492999999999999 -3.1415853071789486 -1.5706000000017033 -1.5708000000003188</pose>
+      <parent>Transition_L</parent>
+      <child>Link1</child>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Link1'>
+      <pose relative_to='Link1_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0.0030000000000003401 8.0735026482758903e-05 0 0 0</pose>
+        <mass>0.00094947938425055003</mass>
+        <inertia>
+          <ixx>6.6923968952507396e-08</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>6.7172222373828501e-08</iyy>
+          <iyz>0</iyz>
+          <izz>6.1684606437681104e-09</izz>
+        </inertia>
+      </inertial>
+      <visual name='Link1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Link1.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Pitch1_joint' type='revolute'>
+      <pose relative_to='Link1'>-0.02937 0.0040007999999999997 -0.028694000000000001 1.5708 0 0</pose>
+      <parent>Link1</parent>
+      <child>Pitch1</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Pitch1'>
+      <pose relative_to='Pitch1_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.030287929326341681 0.0072701152170158824 0.01261968702241246 0 0 0</pose>
+        <mass>0.0047318300000000002</mass>
+        <inertia>
+          <ixx>3.6491458253741959e-07</ixx>
+          <ixy>1.072599006020075e-08</ixy>
+          <ixz>-1.4022463927953031e-08</ixz>
+          <iyy>4.8352664441410191e-07</iyy>
+          <iyz>3.8785728824000957e-08</iyz>
+          <izz>2.9297100347227968e-07</izz>
+        </inertia>
+      </inertial>
+      <visual name='Pitch1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Pitch1.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+      <visual name='Pitch1_fixed_joint_lump__Caps_Pins1_visual_1'>
+        <pose>0.023130000000000001 0.0066855999999999999 0.025999999999999999 -1.5708 0 -3.0931000000000002</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Caps_Pins1.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Folding_L1_joint' type='revolute'>
+      <pose relative_to='Pitch1'>0.023130000000000001 -0.0083143999999999996 0.015049999999999999 -1.5707926536057681 1.5707926536662187 3.1415926535746808</pose>
+      <parent>Pitch1</parent>
+      <child>Folding_L1</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Folding_L1'>
+      <pose relative_to='Folding_L1_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0050373523300145618 -0.001512128110960824 0.080940133881249224 0 0 0</pose>
+        <mass>0.0235175</mass>
+        <inertia>
+          <ixx>6.2835468063559256e-05</ixx>
+          <ixy>-2.5490975574549102e-07</ixy>
+          <ixz>1.701481978720818e-06</ixz>
+          <iyy>6.3891079246882713e-05</iyy>
+          <iyz>-3.2004568351968491e-07</iyz>
+          <izz>1.3128062920484739e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name='Folding_L1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Folding_L1.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+      <visual name='Folding_L1_fixed_joint_lump__Prop1_visual_1'>
+        <pose>0 0 0 -3.1415853071795872 0 -3.1415853071795872</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Prop1.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Link2_joint' type='revolute'>
+      <pose relative_to='Transition_L'>0.010014 0.036334999999999999 0.037497999999999997 3.1415853071789064 1.5706000000028342 1.5707999999996332</pose>
+      <parent>Transition_L</parent>
+      <child>Link2</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Link2'>
+      <pose relative_to='Link2_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0.0030000000000000001 8.0735000000000005e-05 0 0 0</pose>
+        <mass>0.00094948000000000005</mass>
+        <inertia>
+          <ixx>6.6923999999999998e-08</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>6.7172000000000001e-08</iyy>
+          <iyz>0</iyz>
+          <izz>6.1684999999999999e-09</izz>
+        </inertia>
+      </inertial>
+      <visual name='Link2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Link2.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Pitch2_joint' type='revolute'>
+      <pose relative_to='Link2'>-0.02938 0.0039772999999999996 -0.028694999999999998 1.5694999999999999 0 0</pose>
+      <parent>Link2</parent>
+      <child>Pitch2</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Pitch2'>
+      <pose relative_to='Pitch2_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.03028792312299625 0.0072701118068008632 0.01261968691324138 0 0 0</pose>
+        <mass>0.0047318300000000002</mass>
+        <inertia>
+          <ixx>3.649045609744904e-07</ixx>
+          <ixy>1.0725523189484981e-08</ixy>
+          <ixz>-1.402217937809484e-08</ixz>
+          <iyy>4.8352707521365873e-07</iyy>
+          <iyz>3.8785688428700547e-08</iyz>
+          <izz>2.9297151032531722e-07</izz>
+        </inertia>
+      </inertial>
+      <visual name='Pitch2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Pitch2.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+      <visual name='Pitch2_fixed_joint_lump__Caps_Pins2_visual_1'>
+        <pose>0.023130000000000001 0.0066855999999999999 0.025999999999999999 -1.5708 0 -2.6046</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Caps_Pins2.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='Folding_L2_joint' type='revolute'>
+      <pose relative_to='Pitch2'>0.023130999999999999 -0.0083143999999999996 0.015049999999999999 -1.5708926536168513 1.5707926536662187 3.1415926535746808</pose>
+      <parent>Pitch2</parent>
+      <child>Folding_L2</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.29999999999999999</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Folding_L2'>
+      <pose relative_to='Folding_L2_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0050373198282168321 -0.001512512370991224 0.080942041765971917 0 0 0</pose>
+        <mass>0.023517144034733099</mass>
+        <inertia>
+          <ixx>6.2836004615923887e-05</ixx>
+          <ixy>-2.5489458897794649e-07</ixy>
+          <ixz>1.701292559919126e-06</ixz>
+          <iyy>6.3891443762338889e-05</iyy>
+          <iyz>-3.196397881739147e-07</iyz>
+          <izz>1.312766324852405e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name='Folding_L2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Folding_L2.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.987500012 1 1 1</diffuse>
+          <ambient>0.987500012 1 1 1</ambient>
+        </material>
+      </visual>
+      <visual name='Folding_L2_fixed_joint_lump__Prop2_visual_1'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>./meshes/Prop2.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <frame name='Caps_Pins1_joint' attached_to='Pitch1'>
+      <pose>0.023130000000000001 0.0066855999999999999 0.025999999999999999 -1.5708 0 -3.0931000000000002</pose>
+    </frame>
+    <frame name='Caps_Pins1' attached_to='Caps_Pins1_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='Prop1_joint' attached_to='Folding_L1'>
+      <pose>0 0 0 -3.1415853071795872 0 -3.1415853071795872</pose>
+    </frame>
+    <frame name='Prop1' attached_to='Prop1_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='Caps_Pins2_joint' attached_to='Pitch2'>
+      <pose>0.023130000000000001 0.0066855999999999999 0.025999999999999999 -1.5708 0 -2.6046</pose>
+    </frame>
+    <frame name='Caps_Pins2' attached_to='Caps_Pins2_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='Prop2_joint' attached_to='Folding_L2'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='Prop2' attached_to='Prop2_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+  </model>
+</sdf>

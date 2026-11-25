@@ -1,0 +1,173 @@
+<sdf version='1.11'>
+  <model name='my_vtol'>
+    <link name='Main_Body'>
+      <inertial>
+        <pose>-0.000106116849239324 -0.00522580008021537 0.16231822824425801 0 0 0</pose>
+        <mass>4.6473855311954901</mass>
+        <inertia>
+          <ixx>0.015354010363731</ixx>
+          <ixy>1.5300977859423801e-07</ixy>
+          <ixz>2.5449785094117202e-07</ixz>
+          <iyy>0.026183726180600098</iyy>
+          <iyz>5.5274173864062903e-05</iyz>
+          <izz>0.018574849911154798</izz>
+        </inertia>
+      </inertial>
+      <collision name="Main_Body_collision">
+        <pose>0 -0.1675 0.0245 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.582 0.699 0.201</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='Main_Body_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://my_vtol/meshes/Main_Body.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.990196109 1 1 1</diffuse>
+          <ambient>0.990196109 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='L' type='revolute'>
+      <pose relative_to='Main_Body'>0.78940999999999995 -0.112 -0.014250000000000001 1.5708 0 0</pose>
+      <parent>Main_Body</parent>
+      <child>Alieron_L</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>1.2210000000000001</lower>
+          <upper>1.919</upper>
+          <effort>0</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Alieron_L'>
+      <pose relative_to='L'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.22962203817619001 -0.00054845789302517499 -0.0079512117219986307 0 0 0</pose>
+        <mass>0.055156578433876502</mass>
+        <inertia>
+          <ixx>3.28205293453564e-06</ixx>
+          <ixy>1.68210429481535e-08</ixy>
+          <ixz>2.9935203469539198e-07</ixz>
+          <iyy>0.000207520521723488</iyy>
+          <iyz>-2.0858595074473399e-07</iyz>
+          <izz>0.00020454651821122</izz>
+        </inertia>
+      </inertial>
+      <collision name='Alieron_L_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://my_vtol/meshes/Alieron_L.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='Alieron_L_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://my_vtol/meshes/Alieron_L.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.990196109 1 1 1</diffuse>
+          <ambient>0.990196109 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='R' type='revolute'>
+      <pose relative_to='Main_Body'>-0.78940999999999995 -0.112 -0.014250000000000001 1.5708 0 0</pose>
+      <parent>Main_Body</parent>
+      <child>Alieron_R</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>1.2210000000000001</lower>
+          <upper>1.919</upper>
+          <effort>0</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Alieron_R'>
+      <pose relative_to='R'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.22962203976690099 -0.00054845789454638404 -0.0079512117606465697 0 0 0</pose>
+        <mass>0.055156577989483098</mass>
+        <inertia>
+          <ixx>3.2820529258167101e-06</ixx>
+          <ixy>-1.68210359212385e-08</ixy>
+          <ixz>-2.9935182740284299e-07</ixz>
+          <iyy>0.00020752051813640801</iyy>
+          <iyz>-2.08585951470064e-07</iyz>
+          <izz>0.00020454651463394801</izz>
+        </inertia>
+      </inertial>
+      <collision name='Alieron_R_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://my_vtol/meshes/Alieron_R.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='Alieron_R_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://my_vtol/meshes/Alieron_R.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.990196109 1 1 1</diffuse>
+          <ambient>0.990196109 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+ <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher"/>
+
+    <plugin filename="gz-sim-joint-position-controller-system"
+            name="gz::sim::systems::JointPositionController">
+      <joint_name>L</joint_name>
+      <topic>/model/my_VTOL_plane/servo_0</topic>
+      <p_gain>5</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>0.1</d_gain>
+      <cmd_min>-0.45</cmd_min>
+      <cmd_max>0.45</cmd_max>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-position-controller-system"
+            name="gz::sim::systems::JointPositionController">
+      <joint_name>R</joint_name>
+      <topic>/model/my_VTOL_plane/servo_1</topic>
+      <p_gain>5</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>0.1</d_gain>
+      <cmd_min>-0.45</cmd_min>
+      <cmd_max>0.45</cmd_max>
+    </plugin>
+  </model>
+</sdf>

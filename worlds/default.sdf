@@ -1,10 +1,16 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <sdf version="1.9">
   <world name="default">
-    <physics type="ode">
-      <max_step_size>0.004</max_step_size>
+    <!-- Runtime closed loops retain DART/PGS. Diagnostic step: 100 us, not a validated minimum. Select DART through the existing launch/Physics system. -->
+    <physics name="swashplate_physics" type="dart">
+      <max_step_size>0.0001</max_step_size>
       <real_time_factor>1.0</real_time_factor>
-      <real_time_update_rate>250</real_time_update_rate>
+      <real_time_update_rate>10000</real_time_update_rate>
+      <dart>
+        <solver>
+          <solver_type>pgs</solver_type>
+        </solver>
+      </dart>
     </physics>
     <gravity>0 0 -9.8</gravity>
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
