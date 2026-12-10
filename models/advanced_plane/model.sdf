@@ -1106,13 +1106,24 @@
       <link_name>base_link</link_name>
     </plugin>
     <plugin filename="gz-sim-advanced-lift-drag-system" name="gz::sim::systems::AdvancedLiftDrag">
-      <a0>0.0</a0>
-      <CL0>0.15188</CL0>
-      <AR>8.4</AR>
-      <eff>0.97</eff>
-      <CLa>5.015</CLa>
-      <CD0>0.029</CD0>
-      <Cem0>0.075</Cem0>
+      <a0>-0.034906585</a0>
+      <CL0>0.0</CL0>
+      <AR>18.06</AR>
+      <eff>0.80</eff>
+      <CLa>5.7</CLa>
+      <CD0>0.035</CD0>
+      <!-- Cem0 chosen so the untrimmed wing pitching moment is zero at the
+           20 m/s level-flight trim alpha. Total mass 5.352 kg (W=52.51 N),
+           S=0.37161216 m2, rho=1.2041: q=240.82 Pa, CLreq=0.5867,
+           alpha_trim=CLreq/CLa=0.10293 rad, Cem0=-Cema*alpha_trim=0.0478.
+           The inherited 0.075 left +0.36 Nm nose-up at 20 m/s trim and
+           +0.97 Nm at 25 m/s, demanding -8.5 deg of tail trim; with the FW
+           pitch integrator limited to FW_PR_IMAX=0.4 the aircraft trimmed
+           11 deg above the transition pitch setpoint and climbed away.
+           Residual schedule with Cem0=0.0478: about +4.6 deg tail at
+           16 m/s, 0 at 20 m/s, -2.9 deg at 25 m/s. SIMULATOR-SPECIFIC:
+           a real airframe sets this with CG position and tail incidence. -->
+      <Cem0>0.0478</Cem0>
       <Cema>-0.463966</Cema>
       <CYb>-0.258244</CYb>
       <Cellb>-0.039250</Cellb>
@@ -1135,18 +1146,26 @@
       <Cellr>0.078165</Cellr>
       <Cemr>0.0</Cemr>
       <Cenr>-0.089947</Cenr>
-      <alpha_stall>0.3391428111</alpha_stall>
+      <alpha_stall>0.20943951</alpha_stall>
       <CLa_stall>-3.85</CLa_stall>
       <CDa_stall>-0.9233984055</CDa_stall>
       <Cema_stall>0</Cema_stall>
-      <cp>-0.12 0.0 0.0</cp>
-      <area>0.525</area>
-      <mac>0.25</mac>
+      <!-- The Cem0/Cema coefficients are referenced to the CG of the resized
+           aircraft. The stock -0.12 m cp arm belongs to the original
+           0.525 m2 / 0.25 m MAC wing; with the 0.3716 m2 / 0.1524 m MAC
+           wing it adds about 5 Nm of nose-down moment at 20 m/s trim alpha,
+           which exceeds the entire 2 Nm V-tail authority. Apply the wing
+           force at the CG and let Cem0/Cema define the pitching moment. -->
+      <cp>0.0 0.0 0.0</cp>
+      <area>0.37161216</area>
+      <mac>0.1524</mac>
       <air_density>1.2041</air_density>
       <forward>1 0 0</forward>
       <upward>0 0 1</upward>
       <link_name>base_link</link_name>
-      <num_ctrl_surfaces>2</num_ctrl_surfaces>
+      <!-- Experimental V-tail moment derivatives: NOT geometry-calibrated. -->
+      <!-- Servo indices 2 and 4 correspond to Gazebo servo_2 and servo_4. -->
+      <num_ctrl_surfaces>4</num_ctrl_surfaces>
       <control_surface>
         <name>servo_0</name>
         <index>0</index>
@@ -1168,6 +1187,37 @@
         <Cell_ctrl>0.003331</Cell_ctrl>
         <Cem_ctrl>0.001498</Cem_ctrl>
         <Cen_ctrl>0.000057</Cen_ctrl>
+      </control_surface>
+      <!-- Calibrated V-tail moments: full +/-25 deg deflection equals the
+           allocator's intended 2 Nm pitch and 10 Nm yaw authority at
+           FW_AIRSPD_TRIM=20 m/s (q=240.82 Pa). Cem total = 0.14663,
+           Cen differential total = 0.043132. The earlier 0.08/0.0125
+           values were provisional surrogates and produced 27x/14x the
+           intended authority, driving a 15 Hz pitch limit cycle, not a
+           sign inversion. AdvancedLiftDrag's body_y/body_z axes are PX4
+           FRD +y/+z, so positive Cem/Cen are nose-up/yaw-right and
+           direction=+1 matches the allocator's positive tail command. -->
+      <control_surface>
+        <name>ruddervator_L_joint</name>
+        <index>2</index>
+        <direction>1</direction>
+        <CD_ctrl>0</CD_ctrl>
+        <CY_ctrl>0</CY_ctrl>
+        <CL_ctrl>0</CL_ctrl>
+        <Cell_ctrl>0</Cell_ctrl>
+        <Cem_ctrl>0.0029328</Cem_ctrl>
+        <Cen_ctrl>0.00086262</Cen_ctrl>
+      </control_surface>
+      <control_surface>
+        <name>ruddervator_R_joint</name>
+        <index>4</index>
+        <direction>1</direction>
+        <CD_ctrl>0</CD_ctrl>
+        <CY_ctrl>0</CY_ctrl>
+        <CL_ctrl>0</CL_ctrl>
+        <Cell_ctrl>0</Cell_ctrl>
+        <Cem_ctrl>0.0029328</Cem_ctrl>
+        <Cen_ctrl>-0.00086262</Cen_ctrl>
       </control_surface>
     </plugin>
     <!-- ADDITION: exact reflected mechanical copy of the working left VTOL. New right physical frames use mirrored left geometry; STL visual coordinate offsets are independent. Rotor spin is reversed for the mirrored propellers. -->
